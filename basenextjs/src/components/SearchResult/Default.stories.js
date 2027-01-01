@@ -1,7 +1,4 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
-import { Button } from '@storybook/react/demo';
 
 import { SearchResult } from '.';
 
@@ -36,25 +33,61 @@ const links = [
   'https://swapps.com/blog/creating-animations-with-gsap-greensock/',
 ];
 
-const styles = {
-  textAlign: 'center',
+export default {
+  title: 'SearchResult - Default',
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
 
-storiesOf('SearchResult - Default', module)
-// .addDecorator(CenterDecorator)
-  .add('Default', () => <SearchResult question={question} answer={answer1} />)
-  .add('Question only', () => <SearchResult question={question} />)
-  .add('Answer only', () => <SearchResult answer={answer1} />)
-  .add('Simple - Question with Answer', () => <SearchResult question={question} answer={answer1} />)
-  .add('Simple - Question with Answer and Tags', () => <SearchResult question={question} tags={tags} answer={answer1} />)
-  .add('Simple - Question with Answer and Code', () => <SearchResult question={question} answer={answer1} />)
-  .add('Hard - Question with Answer', () => <SearchResult question={question} answer={answer2} />)
-  .add('Hard - Question with Answer and Tags', () => <SearchResult question={question} tags={tags} answer={answer2} />)
-  .add('Hard - Question with Answer and Code', () => <SearchResult question={question} answer={answer2} links={links} />)
-  .add('2 Questions with Answer and Code', () => (
+export const Default = {
+  name: 'Default',
+  render: () => <SearchResult question={question} answer={answer1} />,
+};
+
+export const QuestionOnly = {
+  name: 'Question only',
+  render: () => <SearchResult question={question} />,
+};
+
+export const AnswerOnly = {
+  name: 'Answer only',
+  render: () => <SearchResult answer={answer1} />,
+};
+
+export const SimpleQuestionWithAnswer = {
+  name: 'Simple - Question with Answer',
+  render: () => <SearchResult question={question} answer={answer1} />,
+};
+
+export const SimpleQuestionWithAnswerAndTags = {
+  name: 'Simple - Question with Answer and Tags',
+  render: () => <SearchResult question={question} tags={tags} answer={answer1} />,
+};
+
+export const SimpleQuestionWithAnswerAndCode = {
+  name: 'Simple - Question with Answer and Code',
+  render: () => <SearchResult question={question} answer={answer1} />,
+};
+
+export const HardQuestionWithAnswer = {
+  name: 'Hard - Question with Answer',
+  render: () => <SearchResult question={question} answer={answer2} />,
+};
+
+export const HardQuestionWithAnswerAndTags = {
+  name: 'Hard - Question with Answer and Tags',
+  render: () => <SearchResult question={question} tags={tags} answer={answer2} />,
+};
+
+export const HardQuestionWithAnswerAndCode = {
+  name: 'Hard - Question with Answer and Code',
+  render: () => <SearchResult question={question} answer={answer2} links={links} />,
+};
+
+export const Story2QuestionsWithAnswerAndCode = {
+  name: '2 Questions with Answer and Code',
+  render: () => (
     <>
       <SearchResult question={question} answer={answer1} tags={tags} links={links} />
       <SearchResult question={question} answer={answer2} tags={tags} />
     </>
-  ));
+  ),
+};

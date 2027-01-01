@@ -22,6 +22,6 @@ export default (req, res) => {
   // res.send({ name: 'Jane Doe' })
 
   // Version 4
-  const randomNumber = _.random(0, _.size(friends));
+  const randomNumber = _.random(0, _.size(friends) - 1);
   res.send(_.nth(friends, randomNumber));
 };

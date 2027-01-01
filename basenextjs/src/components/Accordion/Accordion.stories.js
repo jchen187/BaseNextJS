@@ -1,15 +1,23 @@
-
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import Accordion from './Accordion';
 
 const styles = {
   textAlign: 'center',
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
+const CenterDecorator = (Story) => <div style={styles}><Story /></div>;
 
-storiesOf('Accordion', module)
-  .addDecorator(CenterDecorator)
-  .add('Example 1', () => <Accordion />)
-  .add('Example 2', () => <Accordion />);
+export default {
+  title: 'Accordion',
+  decorators: [CenterDecorator],
+};
+
+export const Example1 = {
+  name: 'Example 1',
+  render: () => <Accordion />,
+};
+
+export const Example2 = {
+  name: 'Example 2',
+  render: () => <Accordion />,
+};

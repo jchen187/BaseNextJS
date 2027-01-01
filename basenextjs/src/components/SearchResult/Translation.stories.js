@@ -1,7 +1,4 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
-import { Button } from '@storybook/react/demo';
 
 import { Translation } from '.';
 
@@ -16,16 +13,36 @@ const options2 = [{
   spanish: 'rojo',
 }];
 
-const styles = {
-  textAlign: 'center',
+export default {
+  title: 'SearchResult - Translation',
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
 
-storiesOf('SearchResult - Translation', module)
-// .addDecorator(CenterDecorator)
-  .add('1 - From Only', () => <Translation from={from1} />)
-  .add('1 - From and To only', () => <Translation from={from1} to={to1} />)
-  .add('1 - With Tags Too', () => <Translation from={from1} to={to1} tags={tags1} />)
-  .add('2 - From Only', () => <Translation from={from2} />)
-  .add('2 - From and To only', () => <Translation from={from2} to={to2} />)
-  .add('2 - With Options Too', () => <Translation from={from2} to={to2} options={options2} />);
+export const Story1FromOnly = {
+  name: '1 - From Only',
+  render: () => <Translation from={from1} />,
+};
+
+export const Story1FromAndToOnly = {
+  name: '1 - From and To only',
+  render: () => <Translation from={from1} to={to1} />,
+};
+
+export const Story1WithTagsToo = {
+  name: '1 - With Tags Too',
+  render: () => <Translation from={from1} to={to1} tags={tags1} />,
+};
+
+export const Story2FromOnly = {
+  name: '2 - From Only',
+  render: () => <Translation from={from2} />,
+};
+
+export const Story2FromAndToOnly = {
+  name: '2 - From and To only',
+  render: () => <Translation from={from2} to={to2} />,
+};
+
+export const Story2WithOptionsToo = {
+  name: '2 - With Options Too',
+  render: () => <Translation from={from2} to={to2} options={options2} />,
+};

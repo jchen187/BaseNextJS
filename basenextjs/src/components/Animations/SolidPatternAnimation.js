@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-// import { TimelineMax, Power2 } from 'gsap/TweenMax';
+import { gsap } from 'gsap';
 
 class SolidPatternAnimation extends React.Component {
   componentDidMount() {
@@ -9,23 +9,21 @@ class SolidPatternAnimation extends React.Component {
     } = this.props;
 
     const repeatConfigs = repeat ? { repeat: -1, repeatDelay: 1 } : {};
-    const GSAP = require('gsap');
-    const { TimelineMax, Power2 } = GSAP;
-    const tl = new TimelineMax(repeatConfigs);
+    const tl = gsap.timeline(repeatConfigs);
 
     tl.to('#topSquare', 0.5, {
       x: 190, // move 190 units to the left. why is this not moving to the top left corner to 190
-      ease: Power2.easeOut,
+      ease: 'power2.out',
     })
       .to('#leftSquare', 0.5, {
         rotation: 90,
         transformOrigin: 'bottom left',
-        ease: Power2.easeOut,
+        ease: 'power2.out',
       }, '0.5')
       .to('#rightSquare', 0.5, {
         rotation: -90,
         transformOrigin: 'bottom right',
-        ease: Power2.easeOut,
+        ease: 'power2.out',
       }, '1');
   }
 

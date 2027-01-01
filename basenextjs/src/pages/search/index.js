@@ -6,7 +6,7 @@ import Head from 'next/head';
 import { SearchResult } from '../../components/SearchResult';
 
 import '../../javascript/prismPlugins';
-import list from './codeList';
+import list from '../../data/codeList';
 
 const options = {
   shouldSort: true,
@@ -37,7 +37,8 @@ class Search extends React.Component {
 
   render() {
     const fuse = new Fuse(list, options); // "list" is the item array
-    const displayResults = fuse.search(this.state.query);
+    // An empty query matches everything in fuse 7, so skip the search
+    const displayResults = this.state.query ? fuse.search(this.state.query) : [];
 
     // Prevents lag since we dont have to render all the results
     const top10displayResults = _.take(displayResults, 10);

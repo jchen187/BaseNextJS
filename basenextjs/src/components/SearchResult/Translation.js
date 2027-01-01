@@ -1,6 +1,5 @@
 import _ from 'lodash';
 import classNames from 'classnames';
-import Prism from 'prismjs';
 import PropTypes from 'prop-types';
 import React from 'react';
 // const Prism = require('prismjs');
@@ -8,6 +7,7 @@ import React from 'react';
 import styles from './Translation.module.scss';
 
 import CodeBlock from '../CodeBlock';
+import Prism from '../../javascript/prism';
 
 class Translation extends React.Component {
   componentDidMount() {

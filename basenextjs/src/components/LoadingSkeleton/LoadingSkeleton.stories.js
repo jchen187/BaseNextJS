@@ -1,14 +1,23 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import LoadingSkeleton from './LoadingSkeleton';
 
 const styles = {
   textAlign: 'center',
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
+const CenterDecorator = (Story) => <div style={styles}><Story /></div>;
 
-storiesOf('LoadingSkeleton', module)
-  .addDecorator(CenterDecorator)
-  .add('Translation', () => <LoadingSkeleton />)
-  .add('Search Result', () => <LoadingSkeleton />);
+export default {
+  title: 'LoadingSkeleton',
+  decorators: [CenterDecorator],
+};
+
+export const Translation = {
+  name: 'Translation',
+  render: () => <LoadingSkeleton />,
+};
+
+export const SearchResult = {
+  name: 'Search Result',
+  render: () => <LoadingSkeleton />,
+};

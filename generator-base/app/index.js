@@ -1,7 +1,7 @@
 // why does this not work
 // import _ from 'lodash';
 var _ = require('lodash');
-var Generator = require('yeoman-generator');
+var Generator = require('yeoman-generator').default;
 var {exec} = require('child_process');
 
 // http://www.alwaystwisted.com/articles/using-lists-in-a-yeoman-generator
@@ -32,7 +32,7 @@ module.exports = class extends Generator {
           return response.confirmEverythingOK;
         },
         */
-        type: 'list',
+        type: 'select',
         name: 'baseComponent',
         message: 'What would you like to create?',
         choices: baseComponentChoices,

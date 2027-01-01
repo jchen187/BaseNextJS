@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { TimelineMax, Power2 } from 'gsap';
+import { gsap } from 'gsap';
 
 class LinePatternAnimation extends React.Component {
   componentDidMount() {
@@ -9,17 +9,15 @@ class LinePatternAnimation extends React.Component {
     } = this.props;
 
     const repeatConfigs = repeat ? { repeat: -1, repeatDelay: 1 } : {};
-    // const GSAP = require('gsap');
-    // const { TimelineMax, Power2 } = GSAP;
-    const tl = new TimelineMax(repeatConfigs);
+    const tl = gsap.timeline(repeatConfigs);
 
     tl.to('#j', 2, {
       strokeDashoffset: 0,
-      ease: Power2.easeOut,
+      ease: 'power2.out',
     })
       .to('#c', 2, {
         strokeDashoffset: 0,
-        ease: Power2.easeOut,
+        ease: 'power2.out',
       }, '0.8');
   }
 

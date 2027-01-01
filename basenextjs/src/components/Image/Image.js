@@ -5,7 +5,7 @@ import styles from './Image.module.scss';
 
 function Image(props) {
   const {
-    alt,
+    alt = 'Image file name?',
     defaultSrc,
     mobile,
     tablet,
@@ -31,10 +31,6 @@ Image.propTypes = {
   mobile: PropTypes.string,
   tablet: PropTypes.string,
   desktop: PropTypes.string,
-};
-
-Image.defaultProps = {
-  alt: 'Image file name?',
 };
 
 export default Image;

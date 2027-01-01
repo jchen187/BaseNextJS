@@ -1,7 +1,7 @@
 // why does this not work
 // import _ from 'lodash';
 var _ = require('lodash');
-var Generator = require('yeoman-generator');
+var Generator = require('yeoman-generator').default;
 
 // http://www.alwaystwisted.com/articles/using-lists-in-a-yeoman-generator
 
@@ -36,7 +36,7 @@ If you are within the project you are working in, make sure you you stay in the 
         when: function (response) {
           return response.confirmEverythingOK;
         },
-        type: 'list',
+        type: 'select',
         name: 'componentBase',
         message: 'What do you want to create?',
         choices: [ "Component", "Page" ],
@@ -56,7 +56,7 @@ If you are within the project you are working in, make sure you you stay in the 
         when: function (response) {
           return response.confirmEverythingOK;
         },
-        type: 'list',
+        type: 'select',
         name: 'componentType',
         message: 'How would you like the component?',
         choices: [{
@@ -145,7 +145,7 @@ If you are within the project you are working in, make sure you you stay in the 
         when: function (response) {
           return response.propName;
         },
-        type: 'list',
+        type: 'select',
         name: 'propType',
         message: 'What would the propType be?',
         choices: [{

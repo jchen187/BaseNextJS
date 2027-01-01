@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import date from 'date-and-time';
+import * as date from 'date-and-time';
 import _ from 'lodash';
 
 import Accordion from '../Accordion';
