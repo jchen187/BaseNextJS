@@ -1,25 +1,38 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import Image from './Image';
 
 // This does not work
 // import chinchilla from '/chinchilla1.jpg';
-import chinchilla from '../../../public/chinchilla1.jpg';
-import test from '../../../public/test.jpg';
+import chinchillaImage from '../../../public/chinchilla1.jpg';
+import testImage from '../../../public/test.jpg';
+
+// Static image imports are objects in Next.js, so grab the url
+const chinchilla = chinchillaImage.src;
+const test = testImage.src;
 
 const styles = {
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
+const CenterDecorator = (Story) => <div style={styles}><Story /></div>;
 
-storiesOf('Image', module)
-  .addDecorator(CenterDecorator)
-  .add('chinchilla', () => (
+export default {
+  title: 'Image',
+  decorators: [CenterDecorator],
+};
+
+export const Chinchilla = {
+  name: 'chinchilla',
+  render: () => (
     <Image
       defaultSrc={chinchilla}
       mobile={test}
       tablet={chinchilla}
       desktop={test}
     />
-  ))
-  .add('Test', () => <Image defaultSrc={test} />);
+  ),
+};
+
+export const Test = {
+  name: 'Test',
+  render: () => <Image defaultSrc={test} />,
+};

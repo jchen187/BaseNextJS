@@ -1,6 +1,7 @@
 // Prism Plugins
 // You need the toolbar to get the show-lang, copy, and command line to work
 
+import './prism';
 import 'prismjs/plugins/toolbar/prism-toolbar';
 import 'prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard';
 import 'prismjs/plugins/show-language/prism-show-language';

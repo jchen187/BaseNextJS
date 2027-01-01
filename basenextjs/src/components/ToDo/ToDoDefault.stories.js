@@ -1,15 +1,23 @@
-
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
-import ToDoWithProgress from './ToDoWithProgress';
+import ToDoDefault from './ToDoDefault';
 
 const styles = {
   textAlign: 'center',
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
+const CenterDecorator = (Story) => <div style={styles}><Story /></div>;
 
-storiesOf('ToDoWithProgress', module)
-  .addDecorator(CenterDecorator)
-  .add('Example 1', () => <ToDoWithProgress />)
-  .add('Example 2', () => <ToDoWithProgress />);
+export default {
+  title: 'ToDoDefault',
+  decorators: [CenterDecorator],
+};
+
+export const Example1 = {
+  name: 'Example 1',
+  render: () => <ToDoDefault />,
+};
+
+export const Example2 = {
+  name: 'Example 2',
+  render: () => <ToDoDefault />,
+};

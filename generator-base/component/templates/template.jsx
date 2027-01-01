@@ -53,9 +53,8 @@ class <%= componentName %> => extends React.Component {
 
   componentDidMount() {
 <% if (npmModules.includes('gsap')) { -%>
-    const GSAP = require('gsap/TweenMax');
-    const { TimelineMax, Power2 } = GSAP;
-    const tl = new TimelineMax();
+    const { gsap } = require('gsap');
+    const tl = gsap.timeline();
 <% } -%>
   }
 

@@ -1,9 +1,10 @@
 import React from 'react';
-import Normalizer from 'prismjs/plugins/normalize-whitespace/prism-normalize-whitespace';
-import Prism from 'prismjs';
 import PropTypes from 'prop-types';
 
-// You need to import Normalizer - if you take it out you will run into issues
+import Prism from '../../javascript/prism';
+import 'prismjs/plugins/normalize-whitespace/prism-normalize-whitespace';
+
+// You need to import the normalize-whitespace plugin - if you take it out you will run into issues
 const nw = Prism.plugins.NormalizeWhitespace;
 
 class CodeBlock extends React.Component {

@@ -47,9 +47,13 @@ package.json
   - make sure name is all lowercase
 
 ## Checking Node Modules
-1. `npm install -g npm-check-updates`
-2. add line to `package.json` in scripts section
-  - `"checkModules": "ncu"`
+Requires Node 22.22.2+ (or 24.15+). Run `npm install` inside `basenextjs` and `generator-base`.
+1. `npm audit` - check for vulnerabilities
+2. `npm run checkModules` - check for newer versions
+
+Packages held back on purpose
+- `eslint` 8 and `eslint-plugin-react-hooks` 4 - `eslint-config-airbnb` does not support newer versions
+- `sass` 1 - `next` does not support sass 2
 
 ## Setting Up Linting
 1. `npm install eslint --save-dev`
@@ -246,6 +250,8 @@ componentDidMount() {
 ```
 
 ### Customizing PrismJS
+Import Prism from `src/javascript/prism.js` instead of `prismjs`. It loads Prism before its plugins and turns off the automatic highlighting, which breaks React hydration.
+
 https://ian.pvdindustrial.com/blog/prismjs-npm-webpack-wordpress-theme-20180920/
 https://betterstack.dev/blog/code-highlighting-in-react-using-prismjs/
 https://prismjs.com/plugins/
@@ -361,6 +367,8 @@ By default, you can import regular css files. I could not figure out how to get 
 However we can set up Scss modules. If you can have scss modules, do you need css modules? Not really.
 
 ### Setting Up Scss Modules
+**Current setup:** `@storybook/nextjs-vite` supports scss, css modules and `public` images without any custom config. The options below are for older versions of storybook.
+
 You need to customize the webpack config. Otherwise you will get this issue if you try to use SCSS Modules. `You may need an appropriate loader to handle this file type`
 
 #### Option 1 - Did Not Work
@@ -496,6 +504,8 @@ https://pm2.keymetrics.io/docs/usage/quick-start/
 2. `pm2 ecosystem` - create a config file that can get you started
 
 ## GSAP
+**Current setup:** `import { gsap } from 'gsap'` and `gsap.timeline()`. In production builds, importing only `TimelineMax` drops the css plugin and the animations break.
+
 They updated the library a bit so you will have to read the docs.
 i.e. TimelineMax can accept {} but will error out if given null.
 https://greensock.com/forums/topic/21908-v3-webpack-importing-error-module-not-found-gsapgsap/

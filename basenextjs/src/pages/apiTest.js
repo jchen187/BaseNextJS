@@ -1,6 +1,5 @@
 import React from 'react';
 import Head from 'next/head';
-import fetch from 'node-fetch';
 import useSWR from 'swr';
 /*
  * Sometimes you need absolute url and sometimes you dont

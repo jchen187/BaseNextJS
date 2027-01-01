@@ -1,8 +1,6 @@
 import _ from 'lodash';
-import fetch from 'node-fetch';
-import jsdom from 'jsdom';
+import { JSDOM } from 'jsdom';
 
-const { JSDOM } = jsdom;
 const url = 'https://bustime.mta.info/m/index?q=300595';
 
 export default async (req, res) => {

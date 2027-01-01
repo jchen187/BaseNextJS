@@ -1,7 +1,7 @@
 // why does this not work
 // import _ from 'lodash';
 var _ = require('lodash');
-var Generator = require('yeoman-generator');
+var Generator = require('yeoman-generator').default;
 
 // http://www.alwaystwisted.com/articles/using-lists-in-a-yeoman-generator
 
@@ -35,7 +35,7 @@ If you are within the project you are working in, make sure you you stay in the 
         when: function (response) {
           return response.confirmEverythingOK;
         },
-        type: 'list',
+        type: 'select',
         name: 'componentBase',
         message: 'What is your project going to be called',
         choices: [ "Component", "Page" ],
@@ -45,7 +45,7 @@ If you are within the project you are working in, make sure you you stay in the 
         when: function (response) {
           return response.confirmEverythingOK;
         },
-        type: 'list',
+        type: 'select',
         name: 'componentBase',
         message: 'Where would you like to create the new project? By default, you will create here',
         store: true

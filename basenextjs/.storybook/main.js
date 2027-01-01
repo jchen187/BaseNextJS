@@ -1,24 +1,12 @@
-const path = require('path');
-
-// Export a function. Accept the base config as the only param.
-module.exports = {
+// CSS Modules, SCSS and Next.js features are handled by the framework package.
+const config = {
   stories: [
     '../stories/**/*.stories.js',
     '../src/components/**/*.stories.js',
   ],
-  addons: [
-    '@storybook/addon-actions',
-    '@storybook/addon-links',
-  ],
-  /*
-  webpackFinal: async (config, { configType }) => {
-    config.module.rules.push({
-      test: /\.scss$/,
-      use: ['style-loader', 'css-loader', 'sass-loader'],
-      include: path.resolve(__dirname, '../'),
-    });
-
-    return config;
-  },
-  */
+  addons: ['@storybook/addon-links'],
+  framework: '@storybook/nextjs-vite',
+  staticDirs: ['../public'],
 };
+
+export default config;

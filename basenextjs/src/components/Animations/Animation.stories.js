@@ -1,5 +1,4 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import LinePatternAnimation from './LinePatternAnimation';
 import SolidPatternAnimation from './SolidPatternAnimation';
@@ -7,24 +6,50 @@ import SolidPatternAnimation from './SolidPatternAnimation';
 const styles = {
   textAlign: 'center',
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
+const CenterDecorator = (Story) => <div style={styles}><Story /></div>;
 
-storiesOf('Animation', module)
-  .addDecorator(CenterDecorator)
-  .add('Line', () => <LinePatternAnimation />)
-  .add('Line on Repeat', () => <LinePatternAnimation repeat />)
-  .add('Solid', () => <SolidPatternAnimation />)
-  .add('Solid on Repeat', () => <SolidPatternAnimation repeat />)
-  .add('Multiple', () => (
+export default {
+  title: 'Animation',
+  decorators: [CenterDecorator],
+};
+
+export const Line = {
+  name: 'Line',
+  render: () => <LinePatternAnimation />,
+};
+
+export const LineOnRepeat = {
+  name: 'Line on Repeat',
+  render: () => <LinePatternAnimation repeat />,
+};
+
+export const Solid = {
+  name: 'Solid',
+  render: () => <SolidPatternAnimation />,
+};
+
+export const SolidOnRepeat = {
+  name: 'Solid on Repeat',
+  render: () => <SolidPatternAnimation repeat />,
+};
+
+export const Multiple = {
+  name: 'Multiple',
+  render: () => (
     <>
       <SolidPatternAnimation repeat />
       <SolidPatternAnimation repeat />
       <LinePatternAnimation repeat />
     </>
-  ))
-  .add('ToDo - Multiple Animating At Different Times - Maybe Add Scrolling?', () => (
+  ),
+};
+
+export const ToDoMultipleAnimatingAtDifferentTimesMaybeAddScrolling = {
+  name: 'ToDo - Multiple Animating At Different Times - Maybe Add Scrolling?',
+  render: () => (
     <>
       <SolidPatternAnimation repeat />
       <LinePatternAnimation repeat />
     </>
-  ));
+  ),
+};

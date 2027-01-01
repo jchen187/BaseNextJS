@@ -1,5 +1,4 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import '../../javascript/prismPlugins.js';
 import '../../javascript/prismPluginsCSS.js';
@@ -9,7 +8,7 @@ import CodeBlock from './CodeBlock';
 const styles = {
   textAlign: 'center',
 };
-const CenterDecorator = (storyFn) => <div style={styles}>{storyFn()}</div>;
+const CenterDecorator = (Story) => <div style={styles}><Story /></div>;
 
 const js = 'js';
 const css = 'css';
@@ -59,17 +58,47 @@ Desktop
 Documents`;
 const plugins = ['line-numbers'];
 
-storiesOf('CodeBlock', module)
-  .addDecorator(CenterDecorator)
-  .add('JS Short', () => <CodeBlock code={jsCode1} language={js} />)
-  .add('JS Long', () => <CodeBlock code={jsCode2} language={js} />)
-  .add('JS Long with Line Numbers', () => <CodeBlock code={jsCode2} plugins={plugins} language={js} />)
-  .add('CSS', () => <CodeBlock code={cssCode} language={css} />)
-  .add('Bash', () => <CodeBlock plugins={['command-line']} code={bashCode} language={bash} />)
-  .add('Bash With Output', () => <CodeBlock plugins={['command-line']} code={bashCode2} language={bash} dataUser="johnny" dataOutput="2" />)
-  .add('Multiple', () => (
+export default {
+  title: 'CodeBlock',
+  decorators: [CenterDecorator],
+};
+
+export const JSShort = {
+  name: 'JS Short',
+  render: () => <CodeBlock code={jsCode1} language={js} />,
+};
+
+export const JSLong = {
+  name: 'JS Long',
+  render: () => <CodeBlock code={jsCode2} language={js} />,
+};
+
+export const JSLongWithLineNumbers = {
+  name: 'JS Long with Line Numbers',
+  render: () => <CodeBlock code={jsCode2} plugins={plugins} language={js} />,
+};
+
+export const CSS = {
+  name: 'CSS',
+  render: () => <CodeBlock code={cssCode} language={css} />,
+};
+
+export const Bash = {
+  name: 'Bash',
+  render: () => <CodeBlock plugins={['command-line']} code={bashCode} language={bash} />,
+};
+
+export const BashWithOutput = {
+  name: 'Bash With Output',
+  render: () => <CodeBlock plugins={['command-line']} code={bashCode2} language={bash} dataUser="johnny" dataOutput="2" />,
+};
+
+export const Multiple = {
+  name: 'Multiple',
+  render: () => (
     <>
       <CodeBlock code={jsCode1} language={js} />
       <CodeBlock code={cssCode} language={css} />
     </>
-  ));
+  ),
+};

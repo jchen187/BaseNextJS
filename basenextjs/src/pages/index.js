@@ -1,7 +1,7 @@
 import React from 'react';
 import Head from 'next/head';
-import Prism from 'prismjs';
 
+import Prism from '../javascript/prism';
 import '../javascript/prismPlugins';
 
 // not default export, so need the {} and the exact name
@@ -25,11 +25,9 @@ class Home extends React.Component {
     // SHOULD DO THIS WITHIN COMPONENT. YOU RUN INTO ISSUES WHEN YOU DO THE HIGHLIGHT 2x
 
     console.log(`Environment: ${process.env.NODE_ENV}`);
-    if (process.env.NODE_ENV === 'production') {
-      // need this to get command line working on production
-      Prism.highlightAll();
-      console.log('highlighting done');
-    }
+    // need this to highlight the code that is not inside a CodeBlock
+    Prism.highlightAll();
+    console.log('highlighting done');
     console.log('Prism work');
   }
 
